@@ -129,7 +129,7 @@ function airportCode(value) {
   return /^[A-Z0-9]{3,4}$/.test(code) ? code : 'GRU';
 }
 
-// Procedência de uma linha sugerida pelo Traveling (nunca obrigatória).
+// Procedência de uma linha sugerida pelo Vacationing (nunca obrigatória).
 const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/;
 
 // Oferta de fornecedor anexada à viagem (fase 3.3): só um resumo e a referência,
@@ -208,7 +208,7 @@ export function normalizeLine(raw, { idFactory = randomId } = {}) {
   };
 }
 
-// Linha calculada pelo Traveling: valor e descrição não são digitáveis.
+// Linha calculada pelo Vacationing: valor e descrição não são digitáveis.
 export function isEstimateLine(line) {
   return line?.source?.kind === 'traveling-estimate';
 }

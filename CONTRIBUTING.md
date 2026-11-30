@@ -1,4 +1,4 @@
-# Como contribuir com o Traveling
+# Como contribuir com o Vacationing
 
 O `main` é a fonte da verdade e é publicado no GitHub Pages. Por isso, nenhuma
 mudança entra direto nele.

@@ -1,4 +1,4 @@
-// Contrato da API interna do Traveling (docs/PHASE-3.1-TRAVEL-INTEGRATION-ARCHITECTURE.md §8).
+// Contrato da API interna do Vacationing (docs/PHASE-3.1-TRAVEL-INTEGRATION-ARCHITECTURE.md §8).
 // Constantes compartilhadas por validação, roteamento e testes. Sem dependências.
 
 export const API_VERSION = 'v1';

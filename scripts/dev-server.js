@@ -116,5 +116,5 @@ watch(ROOT, { recursive: true }, (_event, name) => {
 
 await compile();
 server.listen(PORT, HOST, () => {
-  console.log(`Traveling em http://${HOST}:${PORT}/ (recarrega ao salvar; Ctrl+C para parar)`);
+  console.log(`Vacationing em http://${HOST}:${PORT}/ (recarrega ao salvar; Ctrl+C para parar)`);
 });

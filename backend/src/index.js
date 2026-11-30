@@ -1,4 +1,4 @@
-// Backend do Traveling (Cloudflare Worker). Contrato: docs/PHASE-3.1-TRAVEL-INTEGRATION-ARCHITECTURE.md §8.
+// Backend do Vacationing (Cloudflare Worker). Contrato: docs/PHASE-3.1-TRAVEL-INTEGRATION-ARCHITECTURE.md §8.
 //
 //   GET  /api/v1/providers/status
 //   POST /api/v1/flights/search

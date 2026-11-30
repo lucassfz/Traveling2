@@ -1,4 +1,4 @@
-// Cliente do backend do Traveling (fase 3.2). DESLIGADO por padrão: só funciona
+// Cliente do backend do Vacationing (fase 3.2). DESLIGADO por padrão: só funciona
 // quando a página declara o endereço do backend em
 //   <meta name="traveling-api" content="https://…/api/v1">
 // Sem a meta (ou vazia), `isEnabled()` é false e nada é chamado.

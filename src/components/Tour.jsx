@@ -6,7 +6,7 @@ import { app, useApp } from '../state/store.js';
 const KEY = 'traveling.tour';
 const STEPS = [
   { target: '#globe-stage', title: 'Explore o mundo', text: 'Gire o globo e toque num país para ver o guia: visto para brasileiros, melhor época, preços e o que fazer. Prefere uma lista? Use o botão "Lista de países".' },
-  { target: '#discover-button', title: 'Não sabe para onde ir?', text: 'Em Descobrir, diga o que você quer (praia, cultura, frio...) e o mês, e o Traveling sugere destinos.' },
+  { target: '#discover-button', title: 'Não sabe para onde ir?', text: 'Em Descobrir, diga o que você quer (praia, cultura, frio...) e o mês, e o Vacationing sugere destinos.' },
   { target: '#trips-launcher', title: 'Planeje a viagem', text: 'Em Viagens, monte o roteiro passo a passo: voo, hospedagem, custo total e documentos.' }
 ];
 

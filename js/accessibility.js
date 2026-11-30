@@ -1,4 +1,4 @@
-// Painel "Acessibilidade" do Traveling: ajustes que valem só dentro do site.
+// Painel "Acessibilidade" do Vacationing: ajustes que valem só dentro do site.
 //   - Comandos de voz (sem usar as mãos): "abrir Japão", "planejar viagem",
 //     "aproximar", "girar para a direita", "fechar", "ler"...
 //   - Ouvir: lê em voz alta o que está aberto (guia, cidade, planejamento).

@@ -62,7 +62,7 @@ function Guide({ countryKey, country }) {
         <CloseButton id="country-panel-close" label="Fechar guia do país" onClick={resetToGlobe} />
         <span className="country-panel__spacer" />
         <button className={`visit-button share-button${shareResult ? ' share-button--done' : ''}`} id="country-share-button" type="button" aria-label={`Compartilhar ${country.namePt}`}
-          onClick={() => share({ title: `${country.namePt}: guia de viagem`, text: `Olha ${country.namePt} no Traveling`, path: countryPagePath(country) })}>
+          onClick={() => share({ title: `${country.namePt}: guia de viagem`, text: `Olha ${country.namePt} no Vacationing`, path: countryPagePath(country) })}>
           <Icon name="share" /><span>{shareResult || 'Compartilhar'}</span>
         </button>
         <SaveButton className="visit-button save-toggle" id="country-save-button" saved={saved} name={country.namePt} onToggle={() => toggleSavedCountry(countryKey)} />

@@ -17,7 +17,7 @@ function summaryText(trip, cost) {
     '',
     ...costSummaryText(cost),
     '',
-    'Planejado no Traveling.'
+    'Planejado no Vacationing.'
   ].filter((line, index, all) => line || all[index - 1]).join('\n').trim();
 }
 
@@ -72,7 +72,7 @@ export function SummaryStep({ trip, onDelete }) {
       </div>
       <div className="planner-actions">
         <button className="secondary-button" type="button" onClick={copy}>Copiar resumo</button>
-        <button className="secondary-button" type="button" onClick={() => share({ title: `Viagem para ${countryName(trip)}`, text: `Olha o roteiro da viagem para ${countryName(trip)} no Traveling`, url: tripShareUrl(trip) })}>{shareResult || 'Compartilhar viagem'}</button>
+        <button className="secondary-button" type="button" onClick={() => share({ title: `Viagem para ${countryName(trip)}`, text: `Olha o roteiro da viagem para ${countryName(trip)} no Vacationing`, url: tripShareUrl(trip) })}>{shareResult || 'Compartilhar viagem'}</button>
         <button className="secondary-button" type="button" onClick={print}>Imprimir / salvar PDF</button>
         <button className="secondary-button" type="button" onClick={() => showCountryFromPlanner(trip.countryKey)}>Ver guia de {countryName(trip)}</button>
       </div>

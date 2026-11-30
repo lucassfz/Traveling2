@@ -46,7 +46,7 @@ export function App({ onReady }) {
 
   // O título da aba acompanha o país: é a primeira coisa que o leitor de tela diz.
   useEffect(() => {
-    document.title = countryKey ? `${COUNTRIES[countryKey].namePt} — Traveling` : 'Traveling — Explore o mundo';
+    document.title = countryKey ? `${COUNTRIES[countryKey].namePt} — Vacationing` : 'Vacationing — Explore o mundo';
   }, [countryKey]);
 
   useGlobalKeys();
@@ -66,7 +66,7 @@ export function App({ onReady }) {
   return (
     <>
       <SkipLinks />
-      <h1 className="sr-only">Traveling: explore o mundo</h1>
+      <h1 className="sr-only">Vacationing: explore o mundo</h1>
       <Header inert={routeActive} />
       <Globe />
       <Dock inert={routeActive} />

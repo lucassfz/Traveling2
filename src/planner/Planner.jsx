@@ -122,7 +122,7 @@ function Home({ trips, onDelete }) {
     const blob = new Blob([JSON.stringify(tripStore.exportData(), null, 2)], { type: 'application/json' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `traveling-viagens-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `vacationing-viagens-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -142,7 +142,7 @@ function Home({ trips, onDelete }) {
         const count = tripStore.importData(JSON.parse(await file.text()));
         setStatus(count ? `${count} ${count === 1 ? 'viagem importada' : 'viagens importadas'}.` : 'Nenhuma viagem nova nesse arquivo.');
       } catch {
-        setStatus('Não foi possível ler esse arquivo. Use um backup baixado pelo Traveling.');
+        setStatus('Não foi possível ler esse arquivo. Use um backup baixado pelo Vacationing.');
       }
     });
     input.click();

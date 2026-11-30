@@ -118,7 +118,7 @@ function Converter() {
         </div>
       </div>
       <Worth />
-      <p className="miles-footnote">Milheiro de referência Traveling ({MILHEIRO_REFERENCE_DATE}): {AWARD_PROGRAMS.map(item => `${item.name} ${money(item.milheiroBRL)}`).join(' · ')} por 1.000 milhas. É uma média de mercado, não cotação.</p>
+      <p className="miles-footnote">Milheiro de referência Vacationing ({MILHEIRO_REFERENCE_DATE}): {AWARD_PROGRAMS.map(item => `${item.name} ${money(item.milheiroBRL)}`).join(' · ')} por 1.000 milhas. É uma média de mercado, não cotação.</p>
     </>
   );
 }

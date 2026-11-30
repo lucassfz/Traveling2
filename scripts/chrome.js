@@ -38,7 +38,7 @@ export async function openChrome({ width = 1400, height = 900 } = {}) {
   if (!executable) throw new Error('Chrome não encontrado (defina CHROME_PATH).');
   const server = await staticServer();
   const base = `http://127.0.0.1:${server.address().port}/`;
-  const profile = await mkdtemp(path.join(tmpdir(), 'traveling-chrome-'));
+  const profile = await mkdtemp(path.join(tmpdir(), 'vacationing-chrome-'));
   const chrome = spawn(executable, [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, `--window-size=${width},${height}`,
     '--no-sandbox', '--no-first-run', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', 'about:blank'

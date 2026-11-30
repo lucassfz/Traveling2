@@ -1,4 +1,4 @@
-// Service worker do Traveling: modo offline sem prender ninguém numa versão
+// Service worker do Vacationing: modo offline sem prender ninguém numa versão
 // antiga. Estratégia "rede primeiro": tudo vem da internet como sempre; a cópia
 // guardada só é usada quando não há conexão. Guarda o que a pessoa já abriu
 // (páginas, scripts, dados, three.js e mapa da CDN), nunca as chamadas ao

@@ -25,7 +25,7 @@ function framedByOther() {
 
 const root = createRoot(document.getElementById('root'));
 if (framedByOther()) {
-  root.render(<p className="boot-error"><a href={location.href} target="_top">Abrir o Traveling</a></p>);
+  root.render(<p className="boot-error"><a href={location.href} target="_top">Abrir o Vacationing</a></p>);
   markReady();
 } else root.render(<App onReady={markReady} />);
 

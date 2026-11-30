@@ -12,7 +12,7 @@ import { CARIBBEAN_AUDIT_ENRICHMENT } from './caribbean.audit.dataset.js';
 import { flagFromAlpha2 } from './country.exploration.js';
 
 /**
- * Traveling country data.
+ * Vacationing country data.
  * Stable catalog metadata and curated editorial records are intentionally isolated
  * from rendering/business logic. Dynamic visa/health/pricing facts remain labeled
  * as estimates or "confirmar" in the UI.

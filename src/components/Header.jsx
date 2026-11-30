@@ -30,9 +30,9 @@ export function Header({ inert }) {
 
   return (
     <header className="app-header" ref={header} inert={inert}>
-      <button className="app-header__brand" id="home-button" type="button" aria-label="Traveling: voltar à visão global" ref={brand} onClick={home}>
+      <button className="app-header__brand" id="home-button" type="button" aria-label="Vacationing: voltar à visão global" ref={brand} onClick={home}>
         <Icon name="globe" className="app-header__brand-mark" />
-        <span className="app-header__brand-word">Traveling</span>
+        <span className="app-header__brand-word">Vacationing</span>
       </button>
 
       <Search />

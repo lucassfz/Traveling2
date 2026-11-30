@@ -109,7 +109,7 @@ function Compare({ keys }) {
           </tbody>
         </table>
       </div>
-      <p className="planner-hint">Estimativas do Traveling e preços vistos recentemente por outros viajantes: confira antes de comprar. Visto: confirme na fonte oficial.</p>
+      <p className="planner-hint">Estimativas do Vacationing e preços vistos recentemente por outros viajantes: confira antes de comprar. Visto: confirme na fonte oficial.</p>
     </>
   );
 }

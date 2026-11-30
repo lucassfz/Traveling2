@@ -1,11 +1,11 @@
 // Etiqueta única para dizer de onde vem cada número exibido: dado verificado em
-// fonte oficial, dado ao vivo, estimativa do próprio Traveling ou cálculo feito
+// fonte oficial, dado ao vivo, estimativa do próprio Vacationing ou cálculo feito
 // com valores digitados pelo usuário. Sempre texto + cor (nunca só cor).
 
 export const PROVENANCE_KINDS = Object.freeze({
   verified: 'Verificado',
   live: 'Ao vivo',
-  estimate: 'Estimativa Traveling',
+  estimate: 'Estimativa Vacationing',
   // Busca de preços (fase 3.3): preço em cache de parceiro e dados do modo de teste.
   cached: 'Preço visto recentemente',
   test: 'Dados de teste',

@@ -9,7 +9,7 @@ export class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error) {
-    console.error('Traveling: erro na interface', error);
+    console.error('Vacationing: erro na interface', error);
   }
 
   render() {

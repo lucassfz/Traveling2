@@ -1,4 +1,4 @@
-// "Quanto vai custar", no resumo da viagem. Junta o que o Traveling sabe:
+// "Quanto vai custar", no resumo da viagem. Junta o que o Vacationing sabe:
 // a estimativa da passagem (rota, mês e cabine), os gastos no destino a partir
 // dos perfis revisados da Descoberta, as cotações que a pessoa anexou nas
 // etapas Voo e Estilo e os gastos que ela anotou. Cotação anexada substitui a

@@ -18,7 +18,7 @@ import { PARTNERS, klookUrl } from '../js/planner/partners.js';
 import { withCsp } from './csp.js';
 
 // Endereço público do site. Ao trocar de domínio, mude aqui e rode o gerador.
-export const SITE_URL = 'https://lucassfz.github.io/Traveling2/';
+export const SITE_URL = 'https://vacationing.com.br/';
 // Backend de preços (o mesmo da meta traveling-prices do index.html).
 export const PRICES_API = 'https://traveling-api.travelingorgsenac.workers.dev/api/v1';
 
@@ -86,7 +86,7 @@ const VISA_SHORT = {
 
 export function pageDescription(country) {
   const visa = VISA_SHORT[country.visaPolicyBR?.eligibility] ?? VISA_SHORT.unknown;
-  return clip(`${country.namePt}: ${visa}, capital ${country.capital}, moeda ${country.currency}, melhor época e o que ver. Guia de viagem no globo 3D do Traveling.`, 158);
+  return clip(`${country.namePt}: ${visa}, capital ${country.capital}, moeda ${country.currency}, melhor época e o que ver. Guia de viagem no globo 3D do Vacationing.`, 158);
 }
 
 const STYLE = `
@@ -144,7 +144,7 @@ function head({ title, description, url, image, imageAlt, jsonLd }) {
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="canonical" href="${escapeHtml(url)}">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Traveling">
+  <meta property="og:site_name" content="Vacationing">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="${escapeHtml(url)}">
   <meta property="og:title" content="${escapeHtml(title)}">
@@ -171,8 +171,8 @@ export function countryPage(country, summary, capitalPath = null) {
   const landmarks = (country.landmarks ?? []).filter(item => httpsUrl(item.media?.url)).slice(0, 4);
   const cover = landmarks[0];
   const image = cover ? cover.media.url : `${SITE_URL}og-image.png`;
-  const imageAlt = cover ? `${cover.name}, ${country.namePt}` : 'Globo 3D do Traveling';
-  const title = `${country.namePt}: guia de viagem para brasileiros | Traveling`;
+  const imageAlt = cover ? `${cover.name}, ${country.namePt}` : 'Globo 3D do Vacationing';
+  const title = `${country.namePt}: guia de viagem para brasileiros | Vacationing`;
   const description = pageDescription(country);
   const months = bestMonths(country);
   const foods = (Array.isArray(country.foods) ? country.foods : []).slice(0, 4);
@@ -218,7 +218,7 @@ export function countryPage(country, summary, capitalPath = null) {
   return `${head({ title, description, url, image, imageAlt, jsonLd })}
 <body>
   <main>
-    <a class="back" href="../../">← Traveling: explore o mundo</a>
+    <a class="back" href="../../">← Vacationing: explore o mundo</a>
     <div class="identity">
       <img src="${flag}" alt="" width="56" height="42">
       <div>
@@ -275,12 +275,12 @@ ${faq.map(([question, answer]) => `      <h3>${escapeHtml(question)}</h3>
       <li><a href="${escapeHtml(klookUrl(country.namePt))}" rel="noopener sponsored">Passeios em ${escapeHtml(country.namePt)} no Klook ↗</a></li>
       <li><a href="${escapeHtml(PARTNERS.yesim.home)}" rel="noopener sponsored">Internet no destino: eSIM no Yesim ↗</a></li>
     </ul>
-    <p class="muted"><small>Links de parceiro: o Traveling pode receber comissão, sem custo extra para você. <a href="../../parceiros.html">Saiba mais</a></small></p>
+    <p class="muted"><small>Links de parceiro: o Vacationing pode receber comissão, sem custo extra para você. <a href="../../parceiros.html">Saiba mais</a></small></p>
 
     <a class="cta" href="${globe}">Ver ${escapeHtml(country.namePt)} no globo e planejar a viagem</a>
 
     <footer>
-      Informações editoriais do Traveling, revisadas em fontes públicas; preços e regras mudam. Atualizado em ${PAGES_UPDATED.split('-').reverse().join('/')}.
+      Informações editoriais do Vacationing, revisadas em fontes públicas; preços e regras mudam. Atualizado em ${PAGES_UPDATED.split('-').reverse().join('/')}.
       <br><a href="../">Todos os países</a> · <a href="../../parceiros.html">Parceiros</a> · <a href="../../privacidade.html">Privacidade</a>
     </footer>
   </main>
@@ -291,8 +291,8 @@ ${faq.map(([question, answer]) => `      <h3>${escapeHtml(question)}</h3>
 
 export function indexPage(countries, capitals = []) {
   const url = `${SITE_URL}${COUNTRY_PAGES_DIR}/`;
-  const title = 'Guias de viagem de 196 países para brasileiros | Traveling';
-  const description = 'Visto para brasileiros, melhor época, moeda e o que ver em 196 países. Escolha um destino e explore no globo 3D do Traveling.';
+  const title = 'Guias de viagem de 196 países para brasileiros | Vacationing';
+  const description = 'Visto para brasileiros, melhor época, moeda e o que ver em 196 países. Escolha um destino e explore no globo 3D do Vacationing.';
   const byContinent = new Map();
   for (const country of countries) {
     const label = CONTINENT_LABELS[country.continent] ?? country.region;
@@ -300,10 +300,10 @@ export function indexPage(countries, capitals = []) {
     byContinent.get(label).push(country);
   }
   const groups = [...byContinent].sort(([a], [b]) => a.localeCompare(b, 'pt-BR'));
-  return `${head({ title, description, url, image: `${SITE_URL}og-image.png`, imageAlt: 'Globo 3D do Traveling', jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url } })}
+  return `${head({ title, description, url, image: `${SITE_URL}og-image.png`, imageAlt: 'Globo 3D do Vacationing', jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url } })}
 <body>
   <main>
-    <a class="back" href="../">← Traveling: explore o mundo</a>
+    <a class="back" href="../">← Vacationing: explore o mundo</a>
     <h1>Guias de viagem</h1>
     <p class="lead">${escapeHtml(description)}</p>
     <a class="cta" href="../">Abrir o globo 3D</a>
@@ -350,7 +350,7 @@ export function capitalPage(country, city) {
   const visa = visaInfo(country);
   const months = bestMonths(country);
   const image = landmarks[0]?.media.url ?? `${SITE_URL}og-image.png`;
-  const title = `${name}, ${country.namePt}: o que ver e guia para brasileiros | Traveling`;
+  const title = `${name}, ${country.namePt}: o que ver e guia para brasileiros | Vacationing`;
   const description = clip(`${name}, capital de ${country.namePt}: ${landmarks.slice(0, 3).map(item => item.name).join(', ')}. Visto, melhor época, moeda e preço de passagem.`, 158);
   const population = populationText(city.population);
   const sentence = text => (/[.!?]$/.test(text) ? text : `${text}.`);
@@ -432,12 +432,12 @@ ${faq.map(([question, answer]) => `      <h3>${escapeHtml(question)}</h3>
       <li><a href="${escapeHtml(PARTNERS.aviasales.home)}" rel="noopener sponsored">Comparar passagens no Aviasales ↗</a></li>
       <li><a href="${escapeHtml(PARTNERS.yesim.home)}" rel="noopener sponsored">Internet no destino: eSIM no Yesim ↗</a></li>
     </ul>
-    <p class="muted"><small>Links de parceiro: o Traveling pode receber comissão, sem custo extra para você. <a href="../../parceiros.html">Saiba mais</a></small></p>
+    <p class="muted"><small>Links de parceiro: o Vacationing pode receber comissão, sem custo extra para você. <a href="../../parceiros.html">Saiba mais</a></small></p>
 
     <a class="cta" href="${globe}">Ver ${escapeHtml(name)} no globo e planejar a viagem</a>
 
     <footer>
-      Informações editoriais do Traveling, revisadas em fontes públicas; preços e regras mudam. Atualizado em ${PAGES_UPDATED.split('-').reverse().join('/')}.
+      Informações editoriais do Vacationing, revisadas em fontes públicas; preços e regras mudam. Atualizado em ${PAGES_UPDATED.split('-').reverse().join('/')}.
       <br><a href="${countryPath}">Guia de ${escapeHtml(country.namePt)}</a> · <a href="../../${COUNTRY_PAGES_DIR}/">Todos os países</a> · <a href="../../parceiros.html">Parceiros</a> · <a href="../../privacidade.html">Privacidade</a>
     </footer>
   </main>
@@ -471,7 +471,7 @@ export function notFoundPage(countries, capitals = []) {
     ...countries.map(country => [`${COUNTRY_PAGES_DIR}/${countrySlug(country.namePt)}/`, country.namePt]),
     ...capitals.map(({ country }) => [capitalPagePath(country), `${country.capital} (${country.namePt})`])
   ];
-  const title = 'Página não encontrada | Traveling';
+  const title = 'Página não encontrada | Vacationing';
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -487,7 +487,7 @@ export function notFoundPage(countries, capitals = []) {
 </head>
 <body>
   <main>
-    <a class="back" href="${SITE_URL}">← Traveling: explore o mundo</a>
+    <a class="back" href="${SITE_URL}">← Vacationing: explore o mundo</a>
     <h1>Página não encontrada</h1>
     <p class="lead">Esse endereço não existe (ou mudou de lugar).</p>
     <div id="suggest" hidden>

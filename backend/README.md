@@ -1,4 +1,4 @@
-# Backend do Traveling (fase 3.2)
+# Backend do Vacationing (fase 3.2)
 
 Camada entre o site (GitHub Pages) e os fornecedores de voos e hotéis. Arquitetura, contrato e decisões: [`docs/PHASE-3.1-TRAVEL-INTEGRATION-ARCHITECTURE.md`](../docs/PHASE-3.1-TRAVEL-INTEGRATION-ARCHITECTURE.md).
 

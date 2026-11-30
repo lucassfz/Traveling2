@@ -135,7 +135,7 @@ const expectError = (fn, code, field) => {
 
 // 6. Worker de ponta a ponta.
 {
-  const ORIGIN = 'https://lucassfz.github.io';
+  const ORIGIN = 'https://vacationing.com.br';
   const env = { ALLOWED_ORIGINS: `${ORIGIN},http://localhost:8765`, FLIGHT_PROVIDERS: 'mock', HOTEL_PROVIDERS: 'mock', RATE_PER_MINUTE: '5' };
   const logs = [];
   const app = createApp({ now: () => NOW, log: line => logs.push(JSON.stringify(line)) });
@@ -283,7 +283,7 @@ const expectError = (fn, code, field) => {
   assert.equal(validateHotelSearch(hotelSearchFromTrip({ ...trip, travelers: 9 }).request, { now: NOW }).rooms, 4, 'máximo de 4 quartos');
 
   // Ponta a ponta: o cliente fala com o Worker como um navegador (Origin do site).
-  const ORIGIN = 'https://lucassfz.github.io';
+  const ORIGIN = 'https://vacationing.com.br';
   const app = createApp({ now: () => NOW, log: () => {} });
   const env = { ALLOWED_ORIGINS: ORIGIN };
   const fetchImpl = (url, init) => app.fetch(new Request(url, { ...init, headers: { ...init.headers, origin: ORIGIN, 'cf-connecting-ip': '100.64.0.1' } }), env);
@@ -373,7 +373,7 @@ const expectError = (fn, code, field) => {
 
   // Pelo Worker: oferta Duffel convertida chega ao front e o token não aparece na resposta.
   registerProvider('flights', 'duffel-synthetic', env => createDuffelFlights(env, { fetchImpl }));
-  const ORIGIN = 'https://lucassfz.github.io';
+  const ORIGIN = 'https://vacationing.com.br';
   const app = createApp({ now: () => NOW, log: () => {} });
   const response = await app.fetch(new Request('https://api.test/api/v1/flights/search', {
     method: 'POST', headers: { 'content-type': 'application/json', origin: ORIGIN, 'cf-connecting-ip': '100.64.1.1' },

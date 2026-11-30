@@ -106,7 +106,7 @@ async function startMap(stage, isCancelled) {
     syncFilters();
     await globe.map.init();
   } catch (error) {
-    console.error('Traveling map initialization failed:', error);
+    console.error('Vacationing map initialization failed:', error);
     app.set({ mapFailed: true });
     openFromHash();
   }

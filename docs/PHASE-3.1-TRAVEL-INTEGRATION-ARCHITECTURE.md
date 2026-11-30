@@ -1,6 +1,6 @@
 # Fase 3.1 — Arquitetura de integração com dados reais de viagem
 
-> Documento de arquitetura e pesquisa. **Nenhuma integração foi implementada.** O Traveling não exibe hoje preços ao vivo de voos nem disponibilidade de hotéis. Pesquisa de fornecedores feita em 15/11/2026; itens marcados como **[confirmar]** dependem de contato comercial ou de páginas que não puderam ser lidas.
+> Documento de arquitetura e pesquisa. **Nenhuma integração foi implementada.** O Vacationing não exibe hoje preços ao vivo de voos nem disponibilidade de hotéis. Pesquisa de fornecedores feita em 15/11/2026; itens marcados como **[confirmar]** dependem de contato comercial ou de páginas que não puderam ser lidas.
 
 ## Estado da implementação
 
@@ -142,7 +142,7 @@ Distinções usadas abaixo: **busca** (consultar ofertas), **comparação de pre
 | Link de reserva externo | **Não existe**: a oferta é comprável pela própria Duffel, não por um link para a companhia. | Verificado (modelo de pedido) |
 | Cobertura | Muitas companhias via NDC/GDS; lista exata e cobertura de rotas brasileiras **[confirmar]**. | **[confirmar]** |
 
-**Atenção comercial:** usar a Duffel **só para mostrar preços**, sem vender, gera taxa por busca (ex.: 10.000 buscas sem pedidos ≈ US$ 50/mês, ordem de grandeza **[confirmar]** a regra exata da proporção com zero pedidos) e não oferece link de redirecionamento. A Duffel faz sentido pleno quando o Traveling decidir **vender** passagens, o que envolve pagamentos, atendimento, responsabilidade por alterações e questões legais (§10.6).
+**Atenção comercial:** usar a Duffel **só para mostrar preços**, sem vender, gera taxa por busca (ex.: 10.000 buscas sem pedidos ≈ US$ 50/mês, ordem de grandeza **[confirmar]** a regra exata da proporção com zero pedidos) e não oferece link de redirecionamento. A Duffel faz sentido pleno quando o Vacationing decidir **vender** passagens, o que envolve pagamentos, atendimento, responsabilidade por alterações e questões legais (§10.6).
 
 ### 2.3 Travelpayouts / Aviasales — **afiliado, preços em cache, redirecionamento**
 
@@ -206,7 +206,7 @@ Mesma situação do §2.1: as APIs de hotel self-service saíram do ar em 17/07/
 | Fornecedor | Situação | Fonte |
 |---|---|---|
 | Expedia Rapid | Exige ser **parceiro Expedia** e cumprir requisitos de lançamento (B2C/B2B); uso de marca só com autorização escrita. | [Developer Hub](https://developers.expediagroup.com/docs/products/rapid/setup/getting-started), [B2C](https://developers.expediagroup.com/rapid/setup/launch-requirements/b2c-standalone) |
-| Links de afiliado Booking.com (sem API) | Programa de afiliados com links de busca para cidade e datas, **sem preços no Traveling**. Termos do programa **[confirmar]**. | — |
+| Links de afiliado Booking.com (sem API) | Programa de afiliados com links de busca para cidade e datas, **sem preços no Vacationing**. Termos do programa **[confirmar]**. | — |
 
 ---
 
@@ -214,9 +214,9 @@ Mesma situação do §2.1: as APIs de hotel self-service saíram do ar em 17/07/
 
 ### 4.1 Diagnóstico
 
-Os dois fornecedores que a fase pedia para avaliar estão **fechados** para o Traveling hoje: Amadeus (self-service encerrado) e Booking.com Demand API (contrato de afiliado gerenciado). As opções abertas dividem-se em dois modelos de negócio que **não podem ser misturados na comunicação ao usuário**:
+Os dois fornecedores que a fase pedia para avaliar estão **fechados** para o Vacationing hoje: Amadeus (self-service encerrado) e Booking.com Demand API (contrato de afiliado gerenciado). As opções abertas dividem-se em dois modelos de negócio que **não podem ser misturados na comunicação ao usuário**:
 
-| Modelo | Exemplos | O que o usuário vê | Responsabilidade do Traveling |
+| Modelo | Exemplos | O que o usuário vê | Responsabilidade do Vacationing |
 |---|---|---|---|
 | **A. Indicar e redirecionar** (afiliado/metabusca) | Travelpayouts/Aviasales (voos), links de afiliado Booking.com (hotéis) | Preço **recente em cache** ou só o link; reserva no site do parceiro | Divulgar afiliação; não promete preço |
 | **B. Vender** (agência online) | Duffel (voos e Stays), LiteAPI, Booking/Expedia sob contrato | Preço **ao vivo** e reservável | Pagamento, atendimento, alterações, cancelamentos, obrigações legais |
@@ -227,8 +227,8 @@ A fase 3.1 pede preferência por **redirecionamento** até haver uma integraçã
 
 1. **Voos, produção inicial: Travelpayouts/Aviasales Data API.** Gratuito com cadastro, com link de redirecionamento e monetização por comissão. Exibir **sempre** como "Preço visto recentemente" com a data, nunca como "Ao vivo". Antes: confirmar termos de exibição, limites e cache **[confirmar]**.
 2. **Voos ao vivo: Duffel**, desenvolvida em **test mode** desde a fase 3.2 para validar o contrato interno com respostas reais de API. Só ligar em produção se o projeto decidir vender passagens (decisão D2, §13). É o único fornecedor com busca em tempo real e cadastro direto.
-3. **Hotéis, produção inicial: links de afiliado Booking.com** (cidade + datas + hóspedes, sem preços no Traveling) e, para preços, **LiteAPI em sandbox** para construir o adaptador. Ligar preços reais só após decidir o modelo (A ou B) e ler os termos.
-4. **Hotéis, longo prazo: Booking.com Demand API**, se o Traveling conseguir o contrato de afiliado gerenciado. Melhor conteúdo (fotos, avaliações, políticas), já com sandbox oficial.
+3. **Hotéis, produção inicial: links de afiliado Booking.com** (cidade + datas + hóspedes, sem preços no Vacationing) e, para preços, **LiteAPI em sandbox** para construir o adaptador. Ligar preços reais só após decidir o modelo (A ou B) e ler os termos.
+4. **Hotéis, longo prazo: Booking.com Demand API**, se o Vacationing conseguir o contrato de afiliado gerenciado. Melhor conteúdo (fotos, avaliações, políticas), já com sandbox oficial.
 
 Popularidade não pesou: Amadeus e Skyscanner são os nomes mais conhecidos e são exatamente os inacessíveis.
 
@@ -299,7 +299,7 @@ flowchart LR
     UI --> Client
     UI --> Store
   end
-  subgraph Edge["Backend do Traveling (Cloudflare Worker)"]
+  subgraph Edge["Backend do Vacationing (Cloudflare Worker)"]
     Router["Roteador + CORS"]
     Guard["Validação · rate limit · Turnstile"]
     Cache["Cache curto<br/>(Cache API / KV)"]
@@ -318,7 +318,7 @@ flowchart LR
   A3 --> P3[("LiteAPI / Booking.com")]
 ```
 
-Versão em texto: **Front-end Traveling → Backend/API do Traveling (Worker) → Adaptadores de fornecedor → APIs externas de voos e hotéis.** Credenciais existem apenas no Worker.
+Versão em texto: **Front-end Vacationing → Backend/API do Vacationing (Worker) → Adaptadores de fornecedor → APIs externas de voos e hotéis.** Credenciais existem apenas no Worker.
 
 ---
 
@@ -512,7 +512,7 @@ O front usa esse endpoint para decidir o que mostrar (ex.: esconder busca ao viv
 |---|---|---|
 | 400 | `INVALID_REQUEST`, `INVALID_AIRPORT`, `INVALID_DATES`, `INVALID_PASSENGERS` | Validação |
 | 422 | `INVALID_ROUTE`, `UNSUPPORTED_CABIN` | Combinação não atendida |
-| 429 | `RATE_LIMITED` (+ cabeçalho `Retry-After`) | Limite do Traveling ou do fornecedor |
+| 429 | `RATE_LIMITED` (+ cabeçalho `Retry-After`) | Limite do Vacationing ou do fornecedor |
 | 502 | `PROVIDER_ERROR` | Resposta inválida do fornecedor |
 | 503 | `PROVIDER_UNAVAILABLE`, `SEARCH_DISABLED` | Fornecedor fora ou busca desligada |
 | 504 | `PROVIDER_TIMEOUT` | Estourou o prazo (§9) |
@@ -528,7 +528,7 @@ Sem resultados é **200** com `offers: []` e `warnings`, não erro.
 
 ## 9. Cache, desempenho e confiabilidade
 
-| Dado | Duração máxima no cache do Traveling | Motivo |
+| Dado | Duração máxima no cache do Vacationing | Motivo |
 |---|---|---|
 | Ofertas de voo ao vivo | **até 5 min** e nunca além de `expiresAt` | Preço muda rápido; ofertas Duffel duram ~30 min |
 | Preços em cache de afiliado | Respeitar a data de observação do fornecedor; cache local de **até 1 h** | Já são preços antigos (2–7 dias); só evita repetir a mesma consulta |
@@ -561,16 +561,16 @@ Sem resultados é **200** com `offers: []` e `warnings`, não erro.
 
 ### 10.4 Logs e privacidade
 - Logar `requestId`, rota, códigos de erro, tempos e fornecedor. **Não** logar IP completo (ou só truncado/hash), nem nomes, e-mails ou dados de passageiros (que nem existem nas buscas desta fase).
-- O Traveling **não coleta nem armazena** dados de cartão. Buscas não exigem conta; viagens continuam só no navegador.
+- O Vacationing **não coleta nem armazena** dados de cartão. Buscas não exigem conta; viagens continuam só no navegador.
 - Página de privacidade explicando que buscas passam pelo backend e pelo fornecedor citado.
 
 ### 10.5 Termos, atribuição e imagens
 - Exibir o nome do fornecedor de cada resultado ("Preço via …").
 - Imagens de hotel: usar só as URLs do fornecedor, dentro dos termos (sem copiar para o repositório ou CDN própria **[confirmar por contrato]**); manter crédito quando exigido.
-- Afiliados: aviso visível ("O Traveling pode receber comissão por reservas feitas por estes links, sem custo extra para você").
+- Afiliados: aviso visível ("O Vacationing pode receber comissão por reservas feitas por estes links, sem custo extra para você").
 
 ### 10.6 Reserva e responsabilidade
-- Fora do escopo desta fase. Até haver integração de reserva aprovada, o Traveling **só redireciona** para páginas autorizadas do parceiro.
+- Fora do escopo desta fase. Até haver integração de reserva aprovada, o Vacationing **só redireciona** para páginas autorizadas do parceiro.
 - Vender passagens/hospedagem (modelo B) implica pagamentos (PCI), atendimento, alterações e cancelamentos, e pode exigir enquadramento legal como agência de turismo no Brasil. Exige avaliação jurídica **antes** de ligar qualquer reserva **[confirmar com assessoria]**.
 
 ---
@@ -585,7 +585,7 @@ Princípio: **não redesenhar**. Tudo entra como seções plugáveis nas etapas 
 ┌ Como você vai chegar? ─────────────────────────────────────┐
 │ [Dinheiro] [Milhas] [Ainda não sei]   [Econômica] [...]    │  ← escolhas atuais
 │                                                            │
-│ Quanto custa, em média          Estimativa Traveling       │  ← seção atual (fica)
+│ Quanto custa, em média          Estimativa Vacationing       │  ← seção atual (fica)
 │ R$ 5.880 – R$ 10.400  GRU ⇄ LIS                            │
 │                                                            │
 │ Buscar voos reais                                          │  ← nova seção
@@ -652,7 +652,7 @@ Migração: v2 → v3 só acrescenta o tipo novo; linhas antigas continuam váli
 |---|---|---|
 | `live` (já existe) | Oferta do fornecedor dentro do prazo | "Ao vivo · atualizado há 2 min" |
 | `cached` (**novo**) | Preço de afiliado em cache | "Preço visto recentemente · 12/11" |
-| `estimate` (já existe) | Motor atual por distância | "Estimativa Traveling · não é cotação" |
+| `estimate` (já existe) | Motor atual por distância | "Estimativa Vacationing · não é cotação" |
 | `unverified` (já existe) | Disponibilidade não confirmada / oferta expirada | "Disponibilidade não confirmada" / "Preço expirado" |
 | `calculated` (já existe) | Totais do orçamento com valores do usuário | "Calculado com seus valores" |
 

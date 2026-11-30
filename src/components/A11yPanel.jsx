@@ -82,7 +82,7 @@ function Content() {
                   <select id="a11y-voice-select" value={current?.voiceURI} onChange={event => { updateA11y({ voice: event.target.value }); speak('Olá! Esta é a voz escolhida.'); }}>
                     {voices.map(item => <option value={item.voiceURI} key={item.voiceURI}>{item.name.replace(/^Microsoft |^Google /, '')}</option>)}
                   </select>
-                  <button className="secondary-button" type="button" onClick={() => speak('Olá! Eu leio para você os guias de viagem do Traveling.')}>Testar<span className="sr-only"> a voz</span></button>
+                  <button className="secondary-button" type="button" onClick={() => speak('Olá! Eu leio para você os guias de viagem do Vacationing.')}>Testar<span className="sr-only"> a voz</span></button>
                 </div>
                 <p className="a11y-panel__note">As vozes vêm do seu aparelho. As mais naturais: no Edge, as "Natural" (como Francisca); no iPhone, baixe a "Luciana (Aprimorada)" em Ajustes › Acessibilidade › Conteúdo Falado › Vozes.</p>
               </>

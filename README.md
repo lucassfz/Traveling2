@@ -1,4 +1,4 @@
-# Traveling — GIS & Miles Overhaul
+# Vacationing — GIS & Miles Overhaul
 
 The interface is React 19 (`src/`), compiled by `npm run build` (esbuild) into `app/`, which is committed because GitHub Pages serves the repository root with no build step. Data, pure rules and the 3D engine stay as native modules in `js/`. Run `npm ci --ignore-scripts` once before `npm run dev` or `npm run build`.
 

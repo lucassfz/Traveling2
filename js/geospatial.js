@@ -13,7 +13,7 @@ export function normalizeLongitude(longitude) {
 }
 
 /**
- * Authoritative pure-math geographic frame for Traveling.
+ * Authoritative pure-math geographic frame for Vacationing.
  * Longitude is east-positive, +Y is north, and -Z points east from lon=0.
  * No DOM, SVG, Canvas or Three.js transform is applied here.
  */

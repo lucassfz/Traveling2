@@ -101,7 +101,7 @@ console.log('Salvos: identificadores, migração da lista antiga, duplicados, re
   assert.deepEqual(parseHash('#/BR/c3448439'), { alpha2: 'BR', geonameId: 3448439 });
   assert.deepEqual(parseHash('#/BR/i1'), { alpha2: 'BR', index: 1 });
   for (const bad of ['', '#', '#/', '#/xx', '#/BR/x1', '#/BR/i1/extra', '#/<script>']) assert.equal(parseHash(bad), null, `rejeita ${bad}`);
-  assert.equal(shareUrl('#/PT', { origin: 'https://lucassfz.github.io', pathname: '/Traveling2/' }), 'https://lucassfz.github.io/Traveling2/#/PT');
+  assert.equal(shareUrl('#/PT', { origin: 'https://vacationing.com.br', pathname: '/' }), 'https://vacationing.com.br/#/PT');
   const copied = [];
   assert.equal(await shareLink({ url: 'u' }, { clipboard: { writeText: async text => copied.push(text) } }), 'copied');
   assert.deepEqual(copied, ['u']);

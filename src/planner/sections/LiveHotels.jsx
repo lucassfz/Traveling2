@@ -72,7 +72,7 @@ function Search({ trip }) {
           <ExternalLink className="secondary-button" href={link} sponsored={Boolean(aid)}>Ver hotéis em {trip.city.name} no Booking.com ↗</ExternalLink>
           <small>
             {aid
-              ? <>Link de parceiro: o Traveling pode receber comissão, sem custo extra para você. <a href="privacidade.html" target="_blank" rel="noopener">Saiba mais<span className="sr-only"> (abre em nova aba)</span></a></>
+              ? <>Link de parceiro: o Vacationing pode receber comissão, sem custo extra para você. <a href="privacidade.html" target="_blank" rel="noopener">Saiba mais<span className="sr-only"> (abre em nova aba)</span></a></>
               : 'Abre a busca no site do Booking.com, com datas e hóspedes preenchidos.'}
           </small>
         </p>

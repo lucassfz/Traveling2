@@ -1,4 +1,4 @@
-// Cálculos do planejador que usam dados do Traveling. Funções puras, testadas
+// Cálculos do planejador que usam dados do Vacationing. Funções puras, testadas
 // em scripts/validate-planner.js. Nenhuma inventa valor: sem dado de origem,
 // devolvem null e a interface pede que o usuário preencha.
 //
@@ -181,7 +181,7 @@ export function flightLine(basis, trip, usd) {
 // ---------- Recalcular o orçamento ----------
 
 // Linhas salvas antes da base existir: recupera os números da descrição que o
-// próprio Traveling gravou. Sem eles, a linha fica como está.
+// próprio Vacationing gravou. Sem eles, a linha fica como está.
 const BRL_PAIR = /R\$\s*([\d.]+)–R\$\s*([\d.]+)/u;
 const brlNumber = value => Number(value.replaceAll('.', ''));
 function legacyBasis(line) {
@@ -214,7 +214,7 @@ function sameLine(a, b) {
 }
 
 /**
- * Recalcula o que o Planner deriva: estimativas do Traveling (datas, viajantes,
+ * Recalcula o que o Planner deriva: estimativas do Vacationing (datas, viajantes,
  * hospedagem, câmbio) e gastos digitados em outra moeda (câmbio). Gastos em
  * reais digitados pelo usuário nunca mudam.
  * @param {object} trip
@@ -267,7 +267,7 @@ export function compareCashAndMiles(miles) {
 
 // Programas comparados automaticamente, na ordem de prioridade. `engineKey` é a
 // chave em pricing.engine (tabela de milhas por distância, mês e cabine).
-// `milheiroBRL` é uma referência editorial do Traveling para o custo de 1.000
+// `milheiroBRL` é uma referência editorial do Vacationing para o custo de 1.000
 // milhas (compra em promoção ou valor de venda no mercado). Não é cotação: o
 // usuário pode trocar pelo seu custo.
 export const AWARD_PROGRAMS = Object.freeze([

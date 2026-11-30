@@ -29,7 +29,7 @@ export function writeStorage(key, value) {
     localStorage.setItem(key, value);
     return true;
   } catch (error) {
-    console.warn(`Traveling: não foi possível salvar "${key}" no armazenamento local.`, error);
+    console.warn(`Vacationing: não foi possível salvar "${key}" no armazenamento local.`, error);
     return false;
   }
 }

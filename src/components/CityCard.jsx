@@ -102,7 +102,7 @@ function CityContent({ city }) {
       </dl>
       <div className="city-card__actions">
         <button className="secondary-button" type="button" onClick={() => globe.map?.flyTo(city.lat, city.lng, 1.1, 700)}>Aproximar</button>
-        <button className="secondary-button" type="button" onClick={() => share({ title: `${city.name} no Traveling`, text: `Olha ${city.name} no globo do Traveling`, ...(page ? { path: page } : { hash: cityHash(city) }) })}>{shareResult || 'Compartilhar'}</button>
+        <button className="secondary-button" type="button" onClick={() => share({ title: `${city.name} no Vacationing`, text: `Olha ${city.name} no globo do Vacationing`, ...(page ? { path: page } : { hash: cityHash(city) }) })}>{shareResult || 'Compartilhar'}</button>
         {country && (
           <>
             <button className="secondary-button" type="button" onClick={() => { closeCity(); selectCountry(countryKey, { focus: true }); }}>Guia de {country.namePt}</button>
